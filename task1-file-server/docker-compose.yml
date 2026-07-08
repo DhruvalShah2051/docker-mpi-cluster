@@ -1,0 +1,20 @@
+services:
+  server:
+    image: ozxx33/fileserver-base
+    container_name: server_container
+    volumes:
+      - ./files:/app
+    working_dir: /app
+    command: python3 -u server.py
+    ports:
+      - "65432:65432"
+
+  client:
+    image: ozxx33/fileserver-base
+    container_name: client_container
+    volumes:
+      - ./files:/app
+    working_dir: /app
+    command: python3 -u client.py
+    depends_on:
+      - server
